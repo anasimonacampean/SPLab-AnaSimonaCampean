@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <title>Workout & Fitness Tree</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 16px; background: #f7f8fa; }
+    .box { background: #fff; padding: 16px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    input, button { padding: 8px 10px; margin: 4px; }
+    button { cursor: pointer; background: #2563eb; color: #fff; border: none; border-radius: 4px; }
+    pre { background: #111827; color: #e5e7eb; padding: 12px; border-radius: 6px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Workout & Fitness Program Tree</h1>
+
+  <div class="box">
+    <h3>Add Program</h3>
+    <input id="pName" placeholder="Program name" />
+    <input id="pGoal" placeholder="Goal ^(e.g. Strength^)" />
+    <button onclick="addProgram^(^)">Add Program</button>
+  </div>
+
+  <div class="box">
+    <h3>Add Week to Program</h3>
+    <input id="wProgId" type="number" placeholder="Program ID" />
+    <input id="wNum" type="number" placeholder="Week number" />
+    <button onclick="addWeek^(^)">Add Week</button>
+  </div>
+
+  <div class="box">
+    <h3>Add Session to Week</h3>
+    <input id="sWeekId" type="number" placeholder="Week ID" />
+    <input id="sTitle" placeholder="Session title" />
+    <input id="sNote" placeholder="Note" />
+    <input id="sDur" type="number" placeholder="Minutes" />
+    <input id="sCal" type="number" placeholder="Calories" />
+    <button onclick="addSession^(^)">Add Session</button>
+  </div>
+
+  <div class="box">
+    <h3>Summary</h3>
+    <button onclick="refreshAll^(^)">Refresh</button>
+    <pre id="summaryBox">Loading...</pre>
+  </div>
+
+  <div class="box">
+    <h3>Tree View</h3>
+    <pre id="treeBox">Loading...</pre>
+  </div>
+
+  <script>
+    async function addProgram() {
+      await fetch('/api/programs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: pName.value, goal: pGoal.value })
+      });
+      refreshAll();
+    }
+    async function addWeek() {
+      await fetch('/api/programs/' + wProgId.value + '/weeks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ weekNumber: Number(wNum.value) })
+      });
+      refreshAll();
+    }
+    async function addSession() {
+      await fetch('/api/weeks/' + sWeekId.value + '/sessions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: sTitle.value,
+          note: sNote.value,
+          durationMinutes: Number(sDur.value),
+          calories: Number(sCal.value)
+        })
+      });
+      refreshAll();
+    }
+    async function refreshAll() {
+      const s = await fetch('/api/summary').then(r => r.json());
+      const t = await fetch('/api/tree').then(r => r.json());
+      summaryBox.textContent = JSON.stringify(s, null, 2);
+      treeBox.textContent = JSON.stringify(t, null, 2);
+    }
+    refreshAll();
+  </script>
+</body>
+</html>
