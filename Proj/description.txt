@@ -1,0 +1,17 @@
+Individual Project: Workout & Fitness Tree API
+
+Description:
+RESTful API built with Spring Boot and H2 database to manage a hierarchical tree
+structure representing Workout Programs -> Weeks -> Sessions, along with details
+such as note, duration (minutes), and calories.
+
+Features:
+- ADD: create a Program, add a Week to a Program, add a Session to a Week.
+- VIEW: view the full tree or a specific Program/Week/Session.
+- SUMMARY: get aggregated counts (programs, weeks, sessions) and totals
+  (total duration in minutes, total calories).
+
+Tech Stack:
+- Java, Spring Boot (Spring Web, Spring Data JPA), H2 Database
+- Simple HTML/JS frontend served from Spring Boot
+- Git workflow with feature branches merged into main
