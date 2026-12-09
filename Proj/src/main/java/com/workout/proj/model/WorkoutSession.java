@@ -1,7 +1,7 @@
 package com.workout.proj.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
+import javax.persistence.*;
 
 @Entity
 public class WorkoutSession {

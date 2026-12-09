@@ -1,6 +1,6 @@
 package com.workout.proj.model;
 
-import jakarta.persistence.*;
+import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +12,7 @@ public class WorkoutProgram {
     private String name;
     private String goal;
 
-    @OneToMany(mappedBy = "program", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "program", cascade = CascadeType.ALL)
     private List<WorkoutWeek> weeks = new ArrayList<>();
 
     public WorkoutProgram() {}
