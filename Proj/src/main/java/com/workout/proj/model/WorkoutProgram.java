@@ -1,24 +1,24 @@
 package com.workout.proj.model;
 
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
 public class WorkoutProgram {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
     private String goal;
+
+    @OneToMany(mappedBy = "program", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<WorkoutWeek> weeks = new ArrayList<>();
 
     public WorkoutProgram() {}
-
-    public WorkoutProgram(Long id, String name, String goal) {
-        this.id = id;
+    public WorkoutProgram(String name, String goal) {
         this.name = name;
         this.goal = goal;
-    }
-
-    public void addWeek(WorkoutWeek week) {
-        this.weeks.add(week);
     }
 
     public Long getId() { return id; }
