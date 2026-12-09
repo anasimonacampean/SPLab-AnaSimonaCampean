@@ -1,7 +1,7 @@
 package com.workout.proj.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
+import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,7 +17,7 @@ public class WorkoutWeek {
     @JsonIgnore
     private WorkoutProgram program;
 
-    @OneToMany(mappedBy = "week", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "week", cascade = CascadeType.ALL)
     private List<WorkoutSession> sessions = new ArrayList<>();
 
     public WorkoutWeek() {}
